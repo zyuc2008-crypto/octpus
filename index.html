@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>章鱼的自白</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  /* Layout: warm sand ground, one column of sections; hero splits into text + octopus art on wide screens */
+  --bg: #FBF5EC;
+  --surface: #FFFDF8;
+  --surface-2: #F3E9D8;
+  --ink: #33261F;
+  --ink-soft: #7B6A5C;
+  --coral: #EF6A4B;
+  --coral-deep: #DA4E32;
+  --coral-soft: #FBE1D4;
+  --teal: #2E9C93;
+  --teal-soft: #D9EEE9;
+  --border: #E9DCC7;
+  --shadow: 0 12px 30px rgba(51,38,31,.07);
+  --radius: 20px;
+  --font-display: 'ZCOOL KuaiLe','Fredoka','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-latin: 'Fredoka','ZCOOL KuaiLe','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-body: 'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #231D18;
+    --surface: #2C241E;
+    --surface-2: #362B23;
+    --ink: #F4ECE1;
+    --ink-soft: #C2B2A0;
+    --coral: #FF8A6C;
+    --coral-deep: #F2714C;
+    --coral-soft: #3B2A21;
+    --teal: #57C6BD;
+    --teal-soft: #203935;
+    --border: #3E3227;
+    --shadow: 0 12px 30px rgba(0,0,0,.4);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #231D18;
+  --surface: #2C241E;
+  --surface-2: #362B23;
+  --ink: #F4ECE1;
+  --ink-soft: #C2B2A0;
+  --coral: #FF8A6C;
+  --coral-deep: #F2714C;
+  --coral-soft: #3B2A21;
+  --teal: #57C6BD;
+  --teal-soft: #203935;
+  --border: #3E3227;
+  --shadow: 0 12px 30px rgba(0,0,0,.4);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1060px; margin: 0 auto; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
+
+.topbar { padding: 22px 0; display: flex; align-items: center; justify-content: space-between; }
+.brand { font-family: var(--font-display); font-size: 1.4rem; color: var(--coral); display: flex; align-items: center; gap: 8px; }
+.brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); }
+.nav { display: flex; gap: 22px; font-size: .95rem; color: var(--ink-soft); }
+.nav a:hover { color: var(--coral); }
+@media (max-width: 480px) { .nav { gap: 14px; font-size: .88rem; } }
+
+.hero { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 32px; align-items: center; padding: 32px 0 72px; }
+.eyebrow { font-size: .85rem; font-weight: 600; letter-spacing: .16em; color: var(--coral); margin: 0 0 14px; }
+.name { font-family: var(--font-display); font-size: clamp(3rem, 10vw, 5.4rem); line-height: 1.04; margin: 0; color: var(--ink); text-wrap: balance; }
+.nickname { font-family: var(--font-display); font-size: clamp(2rem, 7vw, 3.4rem); color: var(--coral); margin: 4px 0 0; }
+.nickname .latin { font-family: var(--font-latin); font-size: .48em; color: var(--ink-soft); margin-left: .4em; font-weight: 600; letter-spacing: .01em; }
+.tagline { color: var(--ink-soft); font-size: 1.08rem; max-width: 36ch; margin: 20px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 24px 0 0; }
+.chips li { padding: 8px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: .92rem; font-weight: 500; }
+.hero-art { position: relative; display: flex; justify-content: center; }
+.octopus { width: min(360px, 100%); height: auto; animation: bob 5.5s ease-in-out infinite; filter: drop-shadow(0 14px 24px rgba(51,38,31,.12)); }
+.bubble { position: absolute; border-radius: 50%; background: var(--teal); opacity: .15; animation: float 7s ease-in-out infinite; pointer-events: none; }
+.bubble.coral { background: var(--coral); opacity: .18; }
+
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(-2deg); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .octopus, .bubble { animation: none; } html { scroll-behavior: auto; } }
+
+section { padding: 44px 0; }
+h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 4.6vw, 2.6rem); line-height: 1.2; margin: 0; text-wrap: balance; }
+.lead { color: var(--ink-soft); font-size: 1.05rem; max-width: 60ch; margin: 12px 0 0; }
+
+.about { max-width: 820px; }
+.facts { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.facts li { display: flex; gap: 12px; align-items: baseline; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.facts .k { font-weight: 700; color: var(--coral); flex: 0 0 auto; }
+@media (max-width: 620px) { .facts { grid-template-columns: 1fr; } }
+
+.arm-grid { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.arm { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 20px; transition: transform .18s ease, box-shadow .18s ease; }
+.arm:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.arm-icon { font-size: 1.9rem; line-height: 1; display: block; margin-bottom: 12px; }
+.arm h3 { font-family: var(--font-display); font-size: 1.25rem; margin: 0 0 6px; }
+.arm p { color: var(--ink-soft); margin: 0; font-size: .95rem; line-height: 1.65; }
+@media (max-width: 900px) { .arm-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .arm-grid { grid-template-columns: 1fr; } }
+
+.souv-grid { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.ticket { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); position: relative; transition: transform .18s ease, box-shadow .18s ease; }
+.ticket:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.ticket-stub { flex: 0 0 92px; background: var(--coral-soft); display: grid; place-items: center; padding: 14px 10px; border-right: 2px dashed var(--border); border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px); }
+.ticket-tag { font-family: var(--font-display); color: var(--coral); font-size: 1.15rem; text-align: center; }
+.ticket-main { padding: 18px; }
+.ticket-main h3 { font-family: var(--font-latin); font-size: 1.28rem; margin: 0 0 6px; }
+.ticket-main p { color: var(--ink-soft); margin: 0; font-size: .92rem; line-height: 1.6; }
+.ticket::before, .ticket::after { content: ""; position: absolute; left: 84px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border); }
+.ticket::before { top: -9px; }
+.ticket::after { bottom: -9px; }
+@media (max-width: 820px) { .souv-grid { grid-template-columns: 1fr; } }
+
+.closing { text-align: center; padding: 72px 24px; margin-top: 20px; background: var(--surface-2); border-radius: 28px; }
+.closing h2 { font-size: clamp(2rem, 6vw, 3rem); }
+.closing p { color: var(--ink-soft); font-size: 1.1rem; margin: 14px 0 0; }
+.closing .signoff { color: var(--coral); font-family: var(--font-display); font-size: 1.1rem; margin-top: 22px; }
+.squiggle { display: block; width: 120px; height: auto; margin: 18px auto 0; }
+
+footer { padding: 28px 0 44px; text-align: center; color: var(--ink-soft); font-size: .9rem; }
+footer .sep { color: var(--coral); margin: 0 6px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span>章鱼</div>
+  <nav class="nav" aria-label="页面导航">
+    <a href="#about">关于</a>
+    <a href="#arms">八只手</a>
+    <a href="#souvenirs">纪念品</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">你好呀，我是</p>
+      <h1 class="name">张誉宸</h1>
+      <p class="nickname">章鱼<span class="latin">Yuchen Zhang</span></p>
+      <p class="tagline">大家都叫我章鱼。因为我像章鱼一样多手多脚——什么都会一点，什么都想玩一玩。</p>
+      <ul class="chips">
+        <li>精算学</li><li>琵琶</li><li>网球</li><li>运动</li><li>艺术</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <span class="bubble" style="width:34px;height:34px;top:4%;right:6%;"></span>
+      <span class="bubble coral" style="width:22px;height:22px;top:16%;left:4%;animation-delay:1.2s;"></span>
+      <span class="bubble" style="width:16px;height:16px;bottom:14%;left:12%;animation-delay:2.4s;"></span>
+      <span class="bubble coral" style="width:26px;height:26px;bottom:6%;right:14%;animation-delay:.6s;"></span>
+      <svg class="octopus" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一只可爱的章鱼插画">
+        <g stroke="var(--coral-deep)" stroke-width="15" stroke-linecap="round">
+          <path d="M132 192 C 96 214 74 224 52 232"/>
+          <path d="M160 202 C 138 240 130 256 136 276"/>
+          <path d="M196 205 C 200 244 200 260 204 280"/>
+          <path d="M228 198 C 250 230 268 244 278 258"/>
+        </g>
+        <g stroke="var(--coral)" stroke-width="15" stroke-linecap="round">
+          <path d="M146 198 C 112 232 90 246 82 262"/>
+          <path d="M178 205 C 176 244 176 260 172 280"/>
+          <path d="M214 202 C 224 238 232 254 240 272"/>
+          <path d="M242 192 C 268 212 288 220 306 228"/>
+        </g>
+        <ellipse cx="180" cy="118" rx="82" ry="86" fill="var(--coral)"/>
+        <circle cx="150" cy="104" r="15" fill="#fff"/>
+        <circle cx="210" cy="104" r="15" fill="#fff"/>
+        <circle cx="155" cy="107" r="6.5" fill="var(--ink)"/>
+        <circle cx="205" cy="107" r="6.5" fill="var(--ink)"/>
+        <circle cx="152.5" cy="104" r="2.2" fill="#fff"/>
+        <circle cx="202.5" cy="104" r="2.2" fill="#fff"/>
+        <circle cx="126" cy="128" r="8" fill="var(--coral)" opacity="0.28"/>
+        <circle cx="234" cy="128" r="8" fill="var(--coral)" opacity="0.28"/>
+        <path d="M166 126 Q 180 142 194 126" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <p class="eyebrow">这只章鱼是谁</p>
+    <h2>一点点认识我</h2>
+    <p class="lead">我是中央财经大学保险学院精算学的大一新生，天天和数字打交道；但下了课，我可能正抱着琵琶，也可能已经跑去了网球场。运动和艺术，我样样都想试试。</p>
+    <ul class="facts">
+      <li><span class="k">在读</span>中央财经大学 · 保险学院 · 精算学</li>
+      <li><span class="k">爱好</span>运动 &amp; 艺术，看到就想玩</li>
+      <li><span class="k">拿手</span>琵琶 · 网球</li>
+      <li><span class="k">底色</span>单纯爱玩，想去看更大的世界</li>
+    </ul>
+  </section>
+
+  <section id="arms">
+    <p class="eyebrow">章鱼的八只手</p>
+    <h2>每只手都闲不住</h2>
+    <p class="lead">这就是我——好像有八只手，每只都在忙不同的事。</p>
+    <ul class="arm-grid">
+      <li class="arm"><span class="arm-icon">🧮</span><h3>精算学</h3><p>在央财和数字打交道，算数也顺便算算生活。</p></li>
+      <li class="arm"><span class="arm-icon">🪕</span><h3>琵琶</h3><p>会弹琵琶，指尖也闲不住。</p></li>
+      <li class="arm"><span class="arm-icon">🎾</span><h3>网球</h3><p>球场常客，挥起拍子就很快乐。</p></li>
+      <li class="arm"><span class="arm-icon">🏃</span><h3>爱运动</h3><p>不止网球，好多运动都想上场试试。</p></li>
+      <li class="arm"><span class="arm-icon">🎨</span><h3>爱艺术</h3><p>看到想玩的就想试，艺术也一样。</p></li>
+      <li class="arm"><span class="arm-icon">💬</span><h3>英语</h3><p>雅思 6.5，敢说也敢聊。</p></li>
+      <li class="arm"><span class="arm-icon">✈️</span><h3>HKUSI</h3><p>香港大学暑期学院，走出去玩过。</p></li>
+      <li class="arm"><span class="arm-icon">✨</span><h3>好奇心</h3><p>最大的特长：单纯爱玩，想去看更大的世界。</p></li>
+    </ul>
+  </section>
+
+  <section id="souvenirs">
+    <p class="eyebrow">带回来的小纪念品</p>
+    <h2>一点点小高光</h2>
+    <p class="lead">这些对我来说不是履历，是出去玩时顺手带回来的小纪念品。</p>
+    <ul class="souv-grid">
+      <li class="ticket">
+        <div class="ticket-stub"><span class="ticket-tag">英语</span></div>
+        <div class="ticket-main"><h3>IELTS 6.5</h3><p>英语能力的一张小凭证，听说读写都能聊。</p></div>
+      </li>
+      <li class="ticket">
+        <div class="ticket-stub"><span class="ticket-tag">旅程</span></div>
+        <div class="ticket-main"><h3>HKUSI</h3><p>香港大学暑期学院——走出去玩过的地方。</p></div>
+      </li>
+      <li class="ticket">
+        <div class="ticket-stub"><span class="ticket-tag">认可</span></div>
+        <div class="ticket-main"><h3>推荐信</h3><p>被认真写下来的一点小认可。</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="closing">
+    <h2>很高兴认识你</h2>
+    <svg class="squiggle" viewBox="0 0 120 12" aria-hidden="true" fill="none"><path d="M2 8 Q 10 2 18 8 T 34 8 T 50 8 T 66 8 T 82 8 T 98 8 T 114 8" stroke="var(--coral)" stroke-width="3" stroke-linecap="round"/></svg>
+    <p>来找我玩呀，我们一起去看看更大的世界。</p>
+    <p class="signoff">—— 一只还在慢慢长大的小章鱼 🐙</p>
+  </section>
+</main>
+
+<footer>
+  张誉宸<span class="sep">·</span>章鱼<span class="sep">·</span>Yuchen Zhang
+</footer>
+
+</body>
+</html>
