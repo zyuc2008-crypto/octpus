@@ -5,6 +5,11 @@ import webbrowser
 from .store import DATA
 
 
+def crawl():
+    from . import crawler
+    crawler.run()
+
+
 def loaded():
     from . import library
     courses = library.load()
@@ -29,6 +34,7 @@ def build(show=True):
 
 
 ACTIONS = [
+    ("crawl", "抓取学习通资料", crawl),
     ("generate", "用 Claude 整理提纲、卡片和练习题（付费，会先估价）", generate),
     ("build", "生成并打开复习网站", build),
 ]
